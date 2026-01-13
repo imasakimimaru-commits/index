@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>位置情報</title>
+</head>
+<body>
+
+<h2>位置情報テスト</h2>
+<div id="status">取得中...</div>
+
+<script>
+const target={lat:34.705018,lng:135.505657};
+
+function d(a,b,c,d){
+  const R=6371e3,t=x=>x*Math.PI/180;
+  const x=t(c-a),y=t(d-b);
+  const A=Math.sin(x/2)**2+
+    Math.cos(t(a))*Math.cos(t(c))*Math.sin(y/2)**2;
+  return R*2*Math.atan2(Math.sqrt(A),Math.sqrt(1-A));
+}
+
+navigator.geolocation.watchPosition(
+  p=>status.innerHTML=`距離：${Math.round(d(
+    p.coords.latitude,
+    p.coords.longitude,
+    target.lat,
+    target.lng
+  ))} m`,
+  e=>status.innerHTML=e.message
+);
+</script>
+
+</body>
+</html>
